@@ -1,0 +1,70 @@
+/* Parent container: lays out cards side by side and wraps cleanly */
+.product-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  background-color: #f8fafc;
+}
+
+/* Individual product card */
+.product {
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  padding: 16px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Moves the image to the top of the card */
+.product img {
+  order: -1;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+/* Product title */
+.product h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 8px 0;
+}
+
+/* Description (1st paragraph) */
+.product p:nth-of-type(1) {
+  font-size: 0.9rem;
+  color: #64748b;
+  line-height: 1.4;
+  margin: 0 0 12px 0;
+  flex-grow: 1; /* Pushes price and stock down so all cards align neatly */
+}
+
+/* Price (2nd paragraph) */
+.product p:nth-of-type(2) {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+}
+
+/* Stock (3rd paragraph) */
+.product p:nth-of-type(3) {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #16a34a;
+  margin: 0;
+}
